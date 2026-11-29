@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surat Keluar | DOKURA - PT. Build Fam</title>
+
+  <!-- CSS utama DOKURA -->
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/akses.js"></script>
+  <style>
+    /* HALAMAN SURAT KELUAR - TEMA COKELAT KREM DOKURA */
+    .sm-page {
+      --sm-brown: #70543e;
+      --sm-brown-dark: #503a2a;
+      --sm-brown-light: #a78b70;
+      --sm-cream: #f5efe8;
+      --sm-line: #e8ded3;
+      --sm-muted: #756f69;
+      background: #faf8f5;
+      color: #302921;
+      min-height: 65vh;
+      padding: 35px 0 60px;
+      line-height: 1.6;
+    }
+
+    .sm-page * { box-sizing: border-box; }
+
+    .sm-container {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+    }
+
+    .sm-page button,
+    .sm-page input,
+    .sm-page textarea,
+    .sm-page select { font: inherit; }
+
+    .sm-eyebrow {
+      color: var(--sm-brown-light);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .sm-page h1,
+    .sm-page h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: #4e392a;
+      line-height: 1.3;
+    }
+
+    .sm-page h1 {
+      font-size: clamp(27px, 4vw, 36px);
+      margin: 7px 0;
+    }
+
+    .sm-description {
+      color: var(--sm-muted);
+      font-size: 14px;
+      margin: 0;
+    }
+
+    /* PENCARIAN */
+    .sm-search {
+      position: relative;
+      margin: 20px 0;
+    }
+
+    .sm-search span {
+      position: absolute;
+      top: 50%;
+      left: 16px;
+      transform: translateY(-50%);
+      color: var(--sm-brown);
+      font-size: 20px;
+      pointer-events: none;
+    }
+
+    .sm-search input {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 16px 12px 45px;
+      border: 1px solid #d9cabc;
+      border-radius: 8px;
+      background: #fff;
+      color: #302921;
+      outline: none;
+    }
+
+    .sm-search input:focus { border-color: var(--sm-brown); }
+
+    /* TAB MENU */
+    .sm-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      border-bottom: 1px solid var(--sm-line);
+      margin-bottom: 27px;
+    }
+
+    .sm-tab {
+      padding: 12px 16px;
+      background: transparent;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      color: #55483c;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .sm-tab:hover,
+    .sm-tab.active {
+      color: var(--sm-brown);
+      border-bottom-color: var(--sm-brown-light);
+    }
+
+    .sm-hidden { display: none !important; }
+
+    /* JUDUL PANEL */
+    .sm-panel-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .sm-panel-heading h2 {
+      margin: 0 0 5px;
+      font-size: 25px;
+    }
+
+    .sm-panel-heading p {
+      max-width: 700px;
+      margin: 0;
+      color: var(--sm-muted);
+      font-size: 13px;
+    }
+
+    /* TOMBOL */
+    .sm-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: background .2s;
+    }
+
+    .sm-btn-primary { background: var(--sm-brown); color: #fff; }
+    .sm-btn-primary:hover { background: var(--sm-brown-dark); }
+
+    .sm-btn-outline {
+      background: #fff;
+      border-color: #d9cabc;
+      color: var(--sm-brown);
+    }
+
+    .sm-btn-outline:hover { background: var(--sm-cream); }
+
+    .sm-btn-danger {
+      background: #fff;
+      border-color: #e8c5be;
+      color: #a33d30;
+    }
+
+    .sm-btn-small { padding: 6px 9px; font-size: 12px; }
+
+    /* TABEL */
+    .sm-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: #fff;
+      border: 1px solid var(--sm-line);
+      border-radius: 8px;
+    }
+
+    .sm-table {
+      width: 100%;
+      min-width: 1050px;
+      border-collapse: collapse;
+      background: #fff;
+      font-size: 12px;
+    }
+
+    .sm-table th {
+      padding: 12px 10px;
+      background: var(--sm-cream);
+      color: var(--sm-brown);
+      border-bottom: 1px solid var(--sm-line);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .sm-table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--sm-line);
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+
+    .sm-table tbody tr:hover td { background: #fcfaf7; }
+    .sm-table tbody tr:last-child td { border-bottom: 0; }
+
+    .sm-center { text-align: center !important; }
+
+    .sm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      min-width: 125px;
+    }
+
+    .sm-empty {
+      padding: 30px !important;
+      text-align: center;
+      color: var(--sm-muted);
+    }
+
+    .sm-note {
+      margin-top: 12px;
+      color: var(--sm-muted);
+      font-size: 12px;
+    }
+
+    .sm-file-btn {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--sm-brown);
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    .sm-group-row td {
+      background: var(--sm-cream);
+      color: var(--sm-brown);
+      font-weight: bold;
+    }
+
+    .sm-sub td:nth-child(2) { padding-left: 30px; }
+
+    /* FORMULIR */
+    .sm-form-card {
+      padding: 24px;
+      background: #fff;
+      border: 1px solid var(--sm-line);
+      border-radius: 9px;
+    }
+
+    .sm-form-card h2 { margin: 0 0 7px; font-size: 24px; }
+
+    .sm-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 17px 20px;
+      margin-top: 22px;
+    }
+
+    .sm-field { min-width: 0; }
+    .sm-field.full { grid-column: 1 / -1; }
+
+    .sm-field label {
+      display: block;
+      margin-bottom: 6px;
+      color: #55483c;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .sm-field input,
+    .sm-field select,
+    .sm-field textarea {
+      width: 100%;
+      min-width: 0;
+      padding: 11px 12px;
+      border: 1px solid #d9cabc;
+      border-radius: 5px;
+      background: #fff;
+      color: #302921;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .sm-field input:focus,
+    .sm-field select:focus,
+    .sm-field textarea:focus { border-color: var(--sm-brown); }
+
+    .sm-field input[readonly] {
+      background: var(--sm-cream);
+      color: var(--sm-muted);
+    }
+
+    .sm-field textarea { min-height: 100px; resize: vertical; }
+
+    .sm-field small {
+      display: block;
+      margin-top: 5px;
+      color: var(--sm-muted);
+      font-size: 11px;
+    }
+
+    .sm-form-actions {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    /* UPLOAD OTOMATIS */
+    .sm-field .sm-dropzone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      padding: 28px 18px;
+      text-align: center;
+      border: 2px dashed var(--sm-brown-light);
+      border-radius: 10px;
+      background: #fcfaf7;
+      color: var(--sm-brown);
+      cursor: pointer;
+      transition: background .2s, border-color .2s;
+    }
+
+    .sm-field .sm-dropzone:hover,
+    .sm-field .sm-dropzone.drag {
+      background: var(--sm-cream);
+      border-color: var(--sm-brown);
+    }
+
+    .sm-dropzone strong { font-size: 13px; overflow-wrap: anywhere; }
+
+    .sm-dropzone span {
+      color: var(--sm-muted);
+      font-size: 11px;
+      font-weight: normal;
+    }
+
+    .sm-dropzone .sm-dropzone-icon {
+      color: var(--sm-brown);
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .sm-info {
+      margin-top: 10px;
+      padding: 11px 14px;
+      border: 1px solid var(--sm-line);
+      border-radius: 8px;
+      background: var(--sm-cream);
+      color: #55483c;
+      font-size: 12px;
+    }
+
+    .sm-info.loading { border-color: var(--sm-brown-light); }
+    .sm-info.ok { background: #eef4ea; border-color: #cfe0c8; color: #3e6b39; }
+    .sm-info.warn { background: #fbf1e6; border-color: #ecd5b8; color: #8a5a1f; }
+
+    .sm-status {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 5px;
+      background: var(--sm-cream);
+      color: var(--sm-brown);
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .sm-status.done { background: #e7efe3; color: #3e6b39; }
+
+    /* DETAIL SURAT */
+    .sm-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(35, 27, 20, .55);
+    }
+
+    .sm-modal-card {
+      width: min(620px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 15px 45px rgba(0,0,0,.2);
+    }
+
+    .sm-modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 18px;
+    }
+
+    .sm-modal-top h2 { margin: 0; font-size: 24px; }
+
+    .sm-modal-close {
+      border: 0;
+      background: transparent;
+      color: var(--sm-brown);
+      cursor: pointer;
+      font-size: 27px;
+    }
+
+    .sm-detail-list {
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr);
+      gap: 10px 14px;
+      font-size: 13px;
+    }
+
+    .sm-detail-list dt { color: var(--sm-brown); font-weight: bold; }
+    .sm-detail-list dd { margin: 0; overflow-wrap: anywhere; }
+
+    @media (max-width: 760px) {
+      .sm-panel-heading { align-items: flex-start; }
+    }
+
+    @media (max-width: 520px) {
+      .sm-page { padding-top: 25px; }
+      .sm-form-grid { grid-template-columns: 1fr; }
+      .sm-field.full { grid-column: auto; }
+      .sm-form-card { padding: 17px; }
+      .sm-tab { padding: 10px 9px; font-size: 11px; }
+      .sm-detail-list { grid-template-columns: 1fr; gap: 4px; }
+      .sm-detail-list dd { margin-bottom: 10px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER DOKURA -->
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <a href="beranda.html" class="brand" aria-label="DOKURA Beranda">
+        <span>DOKURA</span>
+        <small>PT. BUILD FAM</small>
+      </a>
+
+      <div class="header-right" id="menuUtama">
+
+        <!-- MENU UTAMA -->
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="beranda.html" data-menu="beranda" data-i18n="menuBeranda">
+            Beranda
+          </a>
+
+          <a href="surat-masuk.html" data-menu="surat-masuk" data-i18n="menuMasuk">
+            Surat Masuk
+          </a>
+
+          <a href="surat-keluar.html" data-menu="surat-keluar" data-i18n="menuKeluar"
+            class="active">
+            Surat Keluar
+          </a>
+
+          <a href="pengguna.html" data-menu="pengguna" data-i18n="menuPengguna">
+            Pengguna
+          </a>
+
+          <a href="javascript:void(0)"
+            onclick="logout()"
+            class="nav-logout"
+            data-menu="logout"
+            data-i18n="menuLogout"
+            title="Keluar dari akun">
+            Keluar
+          </a>
+        </nav>
+
+      </div>
+      <!-- TOMBOL HAMBURGER: di luar .header-right -->
+            <button type="button" class="nav-toggle" id="navToggle"
+                aria-label="Buka menu" aria-expanded="false" aria-controls="menuUtama">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+    </div>
+  </header>
+
+  <!-- KONTEN SURAT KELUAR -->
+  <main class="sm-page">
+    <div class="sm-container">
+
+      <div>
+        <span class="sm-eyebrow">Administrasi Perusahaan</span>
+        <h1>Pengelolaan Surat Keluar</h1>
+        <p class="sm-description">
+          Kelola pencatatan dan arsip surat keluar PT. Build Fam.
+        </p>
+      </div>
+
+      <!-- PENCARIAN -->
+      <div class="sm-search" id="searchArea">
+        <span aria-hidden="true">⌕</span>
+        <input type="search" id="searchInput"
+          placeholder="Cari nomor surat, kepada, perihal, atau isi ringkas..."
+          aria-label="Cari surat keluar">
+      </div>
+
+      <!-- MENU FITUR -->
+      <nav class="sm-tabs" aria-label="Menu surat keluar">
+        <button type="button" class="sm-tab active" data-tab="agenda">
+          Buku Agenda
+        </button>
+
+        <button type="button" class="sm-tab" data-tab="input">
+          Input Surat Keluar
+        </button>
+
+        <button type="button" class="sm-tab" data-tab="klasifikasi">
+          Kode Klasifikasi
+        </button>
+      </nav>
+
+      <!-- PANEL BUKU AGENDA -->
+      <section class="sm-panel" id="panel-agenda">
+        <div class="sm-panel-heading">
+          <div>
+            <h2>Buku Agenda Surat Keluar</h2>
+            <p>
+              Catatan semua surat yang dikirim. Gunakan tombol aksi
+              untuk melihat detail, mengedit, atau menghapus data.
+            </p>
+          </div>
+        </div>
+
+        <div class="sm-table-wrap">
+          <table class="sm-table">
+            <thead>
+              <tr>
+                <th>NO. URUT</th>
+                <th>TANGGAL SURAT</th>
+                <th>NOMOR SURAT</th>
+                <th>KEPADA</th>
+                <th>PERIHAL</th>
+                <th>ISI RINGKAS</th>
+                <th>KODE ARSIP</th>
+                <th>BERKAS</th>
+                <th>AKSI</th>
+              </tr>
+            </thead>
+            <tbody id="agendaBody"></tbody>
+          </table>
+        </div>
+
+        <p class="sm-note">
+          Data disimpan pada browser yang sedang digunakan.
+        </p>
+      </section>
+
+      <!-- PANEL INPUT DAN EDIT SURAT -->
+      <section class="sm-panel sm-hidden" id="panel-input">
+        <form class="sm-form-card" id="suratForm">
+          <h2 id="formTitle">Input Surat Keluar</h2>
+          <p class="sm-description">
+            Unggah berkas surat di bagian bawah agar kolom terisi otomatis.
+            Kolom bertanda * wajib diisi.
+          </p>
+
+          <input type="hidden" id="suratId">
+
+          <div class="sm-form-grid">
+            <div class="sm-field">
+              <label for="tanggalSurat">Tanggal surat *</label>
+              <input type="date" id="tanggalSurat" required>
+            </div>
+
+            <div class="sm-field">
+              <label for="nomorAgenda">Nomor urut (otomatis)</label>
+              <input type="text" id="nomorAgenda" readonly>
+              <small>
+                Dihitung dari surat keluar yang sudah diterbitkan
+                pada tahun yang sama
+              </small>
+            </div>
+
+            <div class="sm-field">
+              <label for="kodeKlasifikasi">Kode klasifikasi *</label>
+              <input type="text" id="kodeKlasifikasi"
+                placeholder="Contoh: 110" autocomplete="off" required>
+              <small id="namaKlasifikasi"></small>
+            </div>
+
+            <div class="sm-field">
+              <label for="nomorSurat">Nomor surat (otomatis)</label>
+              <input type="text" id="nomorSurat"
+                placeholder="Terisi setelah kode klasifikasi benar" readonly>
+              <small>
+                Susunan: nomor urut / kode klasifikasi / PT-BF /
+                bulan (angka Romawi) / tahun
+              </small>
+            </div>
+
+            <div class="sm-field full">
+            <label for="tujuan">Kepada *</label>
+            <input type="text" id="tujuan"
+              placeholder="Nama instansi atau penerima beserta alamatnya"
+              spellcheck="false"
+              required>
+          </div>
+            <div class="sm-field">
+              <label for="perihal">Perihal *</label>
+              <input type="text" id="perihal"
+                placeholder="Contoh: Jawaban Permintaan Penawaran" required>
+            </div>
+
+            <div class="sm-field">
+             <div class="sm-field">
+  <label for="kategoriArsip">Kategori Kode Arsip</label>
+  <select id="kategoriArsip">
+    <option value="">-- Pilih Kategori --</option>
+    <option value="inisial">Inisial</option>
+    <option value="tanggal">Tanggal</option>
+    <option value="kota">Daerah / Kota</option>
+    <option value="bulan">Bulan</option>
+    <option value="perihal">Perihal Surat</option>
+  </select>
+</div>
+
+<div class="sm-field">
+  <label for="kodeArsip">Kode Arsip</label>
+  <input type="text" id="kodeArsip"
+    placeholder="Kode arsip akan terisi otomatis" readonly>
+</div>
+
+<div class="sm-field sm-hidden" id="fieldKotaArsip">
+  <label for="kotaArsip">Nama Daerah / Kota</label>
+  <input type="text" id="kotaArsip"
+    placeholder="Contoh: MAKASSAR">
+</div>
+            </div>
+
+            <div class="sm-field full">
+              <label for="isiRingkas">Isi ringkas</label>
+              <textarea id="isiRingkas"
+                placeholder="Tulis ringkasan isi surat dalam satu sampai dua kalimat"></textarea>
+            </div>
+
+            <div class="sm-field full">
+              <label>Berkas salinan surat</label>
+
+              <label for="fileSurat" class="sm-dropzone" id="dropzone">
+                <span class="sm-dropzone-icon" aria-hidden="true">⬆</span>
+                <strong id="namaBerkasDipilih">
+                  Pilih berkas atau tarik ke sini
+                </strong>
+                <span>
+                  PDF, JPG, atau PNG, maksimal 10 MB.
+                  Isi form akan terisi otomatis dari isi surat.
+                </span>
+              </label>
+
+              <input type="file" id="fileSurat"
+                accept=".pdf,.png,.jpg,.jpeg" hidden>
+
+              <small id="fileSaatIni"></small>
+              <div class="sm-info sm-hidden" id="autofillInfo"
+                role="status"></div>
+            </div>
+          </div>
+
+          <div class="sm-form-actions">
+            <button type="button" class="sm-btn sm-btn-outline"
+              id="btnKosongkan">Kosongkan form</button>
+            <button type="button" class="sm-btn sm-btn-outline"
+              id="btnBatal">Batal</button>
+            <button type="submit" class="sm-btn sm-btn-primary">
+              Simpan surat keluar
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- PANEL KODE KLASIFIKASI -->
+      <section class="sm-panel sm-hidden" id="panel-klasifikasi">
+        <div class="sm-panel-heading">
+          <div>
+            <h2>Kode Klasifikasi Surat</h2>
+            <p>Daftar kode untuk mengarsipkan surat.</p>
+          </div>
+        </div>
+
+        <div class="sm-search">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" id="cariKodeInput"
+            placeholder="Cari kode atau nama klasifikasi, contoh: 110 atau cuti..."
+            aria-label="Cari kode klasifikasi">
+        </div>
+
+        <div class="sm-table-wrap">
+          <table class="sm-table" style="min-width:420px">
+            <thead>
+              <tr>
+                <th>KODE</th>
+                <th>NAMA KLASIFIKASI</th>
+              </tr>
+            </thead>
+            <tbody id="klasifikasiBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">DOKURA</div>
+          <p>Profil Perusahaan PT. Build Fam</p>
+          <p>Makassar, Sulawesi Selatan</p>
+        </div>
+
+        <div class="footer-contact">
+          <h3 data-i18n="footerContact">Kontak Perusahaan</h3>
+
+          <p>
+            <span data-i18n="phoneLabel">Nomor HP Perusahaan</span>:
+            <a href="tel:+6281958375343">+62 819-5837-5343</a>
+          </p>
+
+          <p>
+            Email:
+            <a href="mailto:ptbuildfam@gmail.com">ptbuildfam@gmail.com</a>
+          </p>
+
+          <p>
+            Instagram:
+            <a href="https://www.instagram.com/ptbuildfammakassar/"
+              target="_blank" rel="noopener noreferrer">
+              @ptbuildfammakassar
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-copy">
+        &copy; <span id="tahun"></span> PT. Build Fam.
+        <span data-i18n="copyright">
+          Seluruh hak cipta dilindungi.
+        </span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- MODAL DETAIL SURAT -->
+  <div class="sm-modal sm-hidden" id="detailModal"
+    role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="sm-modal-card">
+      <div class="sm-modal-top">
+        <h2 id="detailTitle">Detail Surat Keluar</h2>
+        <button type="button" class="sm-modal-close"
+          id="tutupDetail" aria-label="Tutup">&times;</button>
+      </div>
+
+      <dl class="sm-detail-list" id="detailContent"></dl>
+
+      <div class="sm-form-actions">
+        <button type="button" class="sm-btn sm-btn-outline"
+          id="btnTutupDetail">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    const STORAGE_SURAT = "dokura_surat_keluar_v1";
+    const $ = (id) => document.getElementById(id);
+
+    let surat = loadData(STORAGE_SURAT, []);
+    let pencarian = "";
+    let kataCariKode = "";
+    let berkasTerpilih = null;
+    let nomorProses = 0;
+    let nomorTetap = false; // true saat edit: nomor lama dipertahankan
+
+    function loadData(key, fallback) {
+      try {
+        const data = localStorage.getItem(key);
+        return data ? JSON.parse(data) : fallback;
+      } catch (error) {
+        return fallback;
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_SURAT, JSON.stringify(surat));
+        return true;
+      } catch (error) {
+        alert("Penyimpanan browser penuh atau tidak tersedia.");
+        return false;
+      }
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
+    }
+
+    function buatId() {
+      return Date.now().toString(36) +
+        Math.random().toString(36).slice(2, 8);
+    }
+
+    function cariSurat(id) {
+      return surat.find(item => item.id === id);
+    }
+
+    function formatTanggal(value) {
+      if (!value) return "-";
+
+      const parts = value.split("-");
+      if (parts.length !== 3) return value;
+
+      return new Date(
+        Number(parts[0]),
+        Number(parts[1]) - 1,
+        Number(parts[2])
+      ).toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+    }
+
+    function tanggalHariIni() {
+      const sekarang = new Date();
+      return [
+        sekarang.getFullYear(),
+        String(sekarang.getMonth() + 1).padStart(2, "0"),
+        String(sekarang.getDate()).padStart(2, "0")
+      ].join("-");
+    }
+
+    function cocokPencarian(item) {
+      const kata = pencarian.toLowerCase();
+
+      return [
+        item.nomorSurat,
+        item.tujuan,
+        item.perihal,
+        item.isiRingkas,
+        item.kodeKlasifikasi
+      ].some(nilai =>
+        String(nilai || "").toLowerCase().includes(kata)
+      );
+    }
+
+    /* ---------- NAVIGASI TAB ---------- */
+    function bukaTab(nama) {
+      document.querySelectorAll(".sm-tab").forEach(button => {
+        button.classList.toggle("active", button.dataset.tab === nama);
+      });
+
+      document.querySelectorAll(".sm-panel").forEach(panel => {
+        panel.classList.toggle("sm-hidden", panel.id !== "panel-" + nama);
+      });
+
+      $("searchArea").classList.toggle("sm-hidden", nama !== "agenda");
+
+      if (nama === "agenda") renderAgenda();
+      if (nama === "klasifikasi") renderKlasifikasi();
+    }
+
+    document.querySelectorAll(".sm-tab").forEach(button => {
+      button.addEventListener("click", () => {
+        if (button.dataset.tab === "input" && !$("suratId").value) {
+          resetForm();
+        }
+        bukaTab(button.dataset.tab);
+      });
+    });
+
+    $("btnBatal").addEventListener("click", () => {
+      resetForm();
+      bukaTab("agenda");
+    });
+
+    $("btnKosongkan").addEventListener("click", resetForm);
+
+    $("searchInput").addEventListener("input", event => {
+      pencarian = event.target.value.trim();
+      renderAgenda();
+    });
+
+    /* ---------- TABEL AGENDA ---------- */
+function renderAgenda() {
+  const hasil = surat
+    .filter(cocokPencarian)
+    .slice()
+    .sort((a, b) =>
+      (Number(a.nomorAgenda) || 0) - (Number(b.nomorAgenda) || 0)
+    );
+
+  if (!hasil.length) {
+    $("agendaBody").innerHTML = `
+      <tr>
+        <td colspan="9" class="sm-empty">
+          ${pencarian
+            ? "Tidak ada surat yang cocok dengan pencarian."
+            : "Belum ada surat keluar. Klik tab Input Surat Keluar untuk menambahkan data."}
+        </td>
+      </tr>`;
+    return;
+  }
+
+  $("agendaBody").innerHTML = hasil.map(item => {
+    const berkas = item.adaBerkas
+      ? `<button type="button" class="sm-file-btn"
+           data-berkas="${escapeHTML(item.id)}">Buka berkas</button>`
+      : `<span class="sm-no-file">Tidak ada berkas</span>`;
+
+    return `
+      <tr>
+        <td class="sm-center">
+          ${escapeHTML(item.nomorAgenda || "-")}
+        </td>
+
+        <td>
+          ${escapeHTML(formatTanggal(item.tanggalSurat))}
+        </td>
+
+        <td>
+          ${escapeHTML(item.nomorSurat || "-")}
+        </td>
+
+        <td>
+          ${escapeHTML(item.tujuan || "-")}
+        </td>
+
+        <td>
+          ${escapeHTML(item.perihal || "-")}
+        </td>
+
+        <td class="sm-ringkasan">
+          ${escapeHTML(item.isiRingkas || "-")}
+        </td>
+
+        <td class="sm-center">
+          ${escapeHTML(item.kodeArsip || "-")}
+        </td>
+
+        <td class="sm-center">
+          ${berkas}
+        </td>
+
+        <td class="sm-center sm-action-cell">
+          <div class="sm-actions">
+            <button class="sm-btn sm-btn-outline sm-btn-small"
+              type="button" data-detail="${escapeHTML(item.id)}">
+              Detail
+            </button>
+
+            <button class="sm-btn sm-btn-outline sm-btn-small"
+              type="button" data-edit="${escapeHTML(item.id)}">
+              Edit
+            </button>
+
+            <button class="sm-btn sm-btn-danger sm-btn-small"
+              type="button" data-delete="${escapeHTML(item.id)}">
+              Hapus
+            </button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+function buatInisialPenerima(nama) {
+  if (!nama) return "";
+
+  const bersih = nama
+    .replace(/\b(PT|CV|UD|PD|TBK|PERSERO)\b/gi, "")
+    .replace(/[.,]/g, " ")
+    .trim();
+
+  return bersih
+    .split(/\s+/)
+    .filter(Boolean)
+    .map(kata => kata[0].toUpperCase())
+    .join("");
+}
+
+function perbaruiKodeArsip() {
+  const inisial = buatInisialPenerima($("tujuan").value);
+  const kategori = $("kategoriArsip").value;
+  const tanggal = $("tanggalSurat").value;
+  const kota = $("kotaArsip").value.trim();
+
+  let nilai = "";
+
+  if (kategori === "inisial") {
+    nilai = inisial;
+  } else if (kategori === "tanggal") {
+    if (tanggal) {
+      const [tahun, bulan, hari] = tanggal.split("-");
+      nilai = hari + "/" + bulan + "/" + tahun;
+    }
+  } else if (kategori === "kota") {
+    nilai = kota.toUpperCase();
+  } else if (kategori === "bulan") {
+    if (tanggal) {
+      const [tahun, bulan, hari] = tanggal.split("-").map(Number);
+      nilai = new Date(tahun, bulan - 1, hari)
+        .toLocaleDateString("id-ID", { month: "long" })
+        .toUpperCase();
+    }
+  } else if (kategori === "perihal") {
+    nilai = $("perihal").value.trim().toUpperCase();
+  }
+
+  $("kodeArsip").value = nilai;
+
+  $("fieldKotaArsip").classList.toggle(
+    "sm-hidden",
+    kategori !== "kota"
+  );
+}
+
+    /* ---------- FORMULIR ---------- */
+    function resetForm() {
+      $("suratForm").reset();
+      $("suratId").value = "";
+      $("formTitle").textContent = "Input Surat Keluar";
+      $("fileSaatIni").textContent = "";
+      $("tanggalSurat").value = tanggalHariIni();
+      $("kategoriArsip").value = "";
+      $("kodeArsip").value = "";
+      $("kotaArsip").value = "";
+      $("fieldKotaArsip").classList.add("sm-hidden");
+
+      nomorTetap = false;
+      perbaruiNomor();
+      berkasTerpilih = null;
+      nomorProses++;
+      $("namaBerkasDipilih").textContent =
+        "Pilih berkas atau tarik ke sini";
+
+      setInfo("", "");
+      tampilkanNamaKlasifikasi();
+    }
+
+    function isiForm(item) {
+      $("suratId").value = item.id;
+
+      [
+        "tanggalSurat",
+        "nomorSurat",
+        "tujuan",
+        "perihal",
+        "isiRingkas",
+        "kodeKlasifikasi"
+      ].forEach(id => {
+        $(id).value = item[id] || "";
+      });
+
+      $("nomorAgenda").value = item.nomorAgenda
+        ? String(item.nomorAgenda).padStart(3, "0")
+        : "";
+      $("kodeArsip").value = item.kodeArsip || "";
+
+      nomorTetap = true;
+      tampilkanNamaKlasifikasi();
+
+      berkasTerpilih = null;
+      nomorProses++;
+      setInfo("", "");
+      $("namaBerkasDipilih").textContent =
+        "Pilih berkas atau tarik ke sini";
+
+      $("formTitle").textContent = "Edit Surat Keluar";
+
+      $("fileSaatIni").textContent = item.fileName
+        ? "Berkas saat ini: " + item.fileName +
+          ". Pilih berkas baru jika ingin menggantinya."
+        : "Belum ada berkas terlampir.";
+    }
+
+    
+$("suratForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const id = $("suratId").value;
+  const lama = id ? cariSurat(id) : null;
+  const idBaru = id || buatId();
+
+  if (!cariKlasifikasi($("kodeKlasifikasi").value)) {
+    alert("Kode klasifikasi tidak ada dalam daftar. Lihat tab Kode Klasifikasi.");
+    $("kodeKlasifikasi").focus();
+    return;
+  }
+
+  let fileName = lama ? (lama.fileName || "") : "";
+  let adaBerkas = lama ? !!lama.adaBerkas : false;
+
+  if (berkasTerpilih) {
+    try {
+      await simpanBerkas(idBaru, berkasTerpilih);
+      fileName = berkasTerpilih.name;
+      adaBerkas = true;
+    } catch (error) {
+      alert("Berkas gagal disimpan di browser: " + error.message);
+      return;
+    }
+  }
+  // Perbarui kode arsip berdasarkan pilihan kategori
+  perbaruiKodeArsip();
+
+  const itemBaru = {
+    id: idBaru,
+    nomorAgenda: Number($("nomorAgenda").value) ||
+      nomorUrutBerikut($("tanggalSurat").value, id),
+    tanggalSurat: $("tanggalSurat").value,
+    nomorSurat: $("nomorSurat").value.trim(),
+    kodeKlasifikasi: $("kodeKlasifikasi").value.trim(),
+    kategoriArsip: $("kategoriArsip").value,
+    kodeArsip: $("kodeArsip").value.trim(),
+    kotaArsip: $("kotaArsip").value.trim(),
+    tujuan: $("tujuan").value.trim(),
+    perihal: $("perihal").value.trim(),
+    isiRingkas: $("isiRingkas").value.trim(),
+    fileName: fileName,
+    adaBerkas: adaBerkas
+  };
+
+  const sebelumnya = surat.map(item => ({ ...item }));
+
+  if (id) {
+    surat = surat.map(item =>
+      item.id === id ? itemBaru : item
+    );
+  } else {
+    surat.push(itemBaru);
+  }
+
+  if (!saveData()) {
+    surat = sebelumnya;
+    return;
+  }
+
+  resetForm();
+  renderSemua();
+  bukaTab("agenda");
+
+  alert(id
+    ? "Perubahan surat berhasil disimpan."
+    : "Surat keluar berhasil ditambahkan.");
+});
+
+    /* ---------- DETAIL SURAT ---------- */
+    function tampilkanDetail(item) {
+      const data = [
+        ["Nomor agenda", item.nomorAgenda || "-"],
+        ["Tanggal surat", formatTanggal(item.tanggalSurat)],
+        ["Nomor surat", item.nomorSurat || "-"],
+        ["Kode klasifikasi", item.kodeKlasifikasi || "-"],
+        ["Kategori kode arsip", item.kategoriArsip || "-"],
+        ["Kode arsip", item.kodeArsip || "-"],
+        ["Kepada", item.tujuan],
+        ["Perihal", item.perihal],
+        ["Isi ringkas", item.isiRingkas || "-"],
+        ["Berkas", item.fileName || "Tidak ada berkas"]
+      ];
+
+      $("detailContent").innerHTML = data.map(([label, nilai]) => `
+        <dt>${escapeHTML(label)}</dt>
+        <dd>${escapeHTML(nilai)}</dd>
+      `).join("");
+
+      $("detailModal").classList.remove("sm-hidden");
+    }
+
+    function tutupDetail() {
+      $("detailModal").classList.add("sm-hidden");
+    }
+
+    $("tutupDetail").addEventListener("click", tutupDetail);
+    $("btnTutupDetail").addEventListener("click", tutupDetail);
+
+    $("detailModal").addEventListener("click", event => {
+      if (event.target === $("detailModal")) tutupDetail();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") tutupDetail();
+    });
+
+    /* ---------- AKSI TABEL: DETAIL, EDIT, HAPUS ---------- */
+    $("agendaBody").addEventListener("click", event => {
+      const detailButton = event.target.closest("[data-detail]");
+      const editButton = event.target.closest("[data-edit]");
+      const deleteButton = event.target.closest("[data-delete]");
+
+      if (detailButton) {
+        const item = cariSurat(detailButton.dataset.detail);
+        if (item) tampilkanDetail(item);
+        return;
+      }
+
+      if (editButton) {
+        const item = cariSurat(editButton.dataset.edit);
+        if (item) {
+          isiForm(item);
+          bukaTab("input");
+        }
+        return;
+      }
+
+      if (deleteButton) {
+        const item = cariSurat(deleteButton.dataset.delete);
+        if (!item) return;
+
+        if (!confirm("Hapus surat " + (item.nomorSurat || item.perihal) + "?")) {
+          return;
+        }
+
+        const sebelumnya = surat;
+        surat = surat.filter(data => data.id !== item.id);
+
+        if (!saveData()) {
+          surat = sebelumnya;
+          return;
+        }
+
+        renderSemua();
+      }
+    });
+
+    /* =========================================================
+       KODE KLASIFIKASI
+    ========================================================= */
+    const KLASIFIKASI = [
+      { kode: "100", nama: "Bisnis", grup: true },
+      { kode: "110", nama: "Perkenalan" },
+      { kode: "120", nama: "Permintaan Penawaran" },
+      { kode: "130", nama: "Penawaran" },
+      { kode: "140", nama: "Pesanan Barang" },
+      { kode: "150", nama: "Pengiriman Pesanan" },
+      { kode: "150.1", nama: "Surat Penghantar Barang", sub: true },
+      { kode: "150.2", nama: "Faktur", sub: true },
+      { kode: "150.3", nama: "Daftar Rincian Barang", sub: true },
+      { kode: "160", nama: "Tagihan" },
+      { kode: "170", nama: "Klaim" },
+      { kode: "170.1", nama: "Tanggapan Klaim", sub: true },
+      { kode: "180", nama: "Konfirmasi Pembayaran" },
+      { kode: "190", nama: "Surat Bisnis Lainnya" },
+
+      { kode: "200", nama: "Kepegawaian", grup: true },
+      { kode: "210", nama: "Surat Penerimaan Karyawan" },
+      { kode: "210.1", nama: "Lowongan Pekerjaan" },
+      { kode: "220", nama: "Surat Cuti" },
+      { kode: "220.1", nama: "Cuti Sakit", sub: true },
+      { kode: "220.2", nama: "Cuti Melahirkan", sub: true },
+      { kode: "220.3", nama: "Cuti Menikah", sub: true },
+      { kode: "230", nama: "Surat Keputusan" },
+      { kode: "240", nama: "Surat Perjanjian Kerja" },
+      { kode: "250", nama: "Surat Penetapan" },
+      { kode: "260", nama: "Surat Perintah Tugas" },
+      { kode: "270", nama: "Surat Undangan Rapat" },
+      { kode: "280", nama: "Surat Penghantar" },
+      { kode: "290", nama: "Surat Panggilan Wawancara" },
+
+      { kode: "300", nama: "Keuangan", grup: true },
+      { kode: "310", nama: "Anggaran / RAB" },
+      { kode: "320", nama: "Pembayaran Gaji dan Tunjangan" },
+      { kode: "330", nama: "Penerimaan / Pemasukan" },
+      { kode: "340", nama: "Biaya Operasional" },
+      { kode: "350", nama: "Pajak" },
+      { kode: "360", nama: "Laporan Keuangan" },
+      { kode: "370", nama: "Pinjaman / Kredit Bank" },
+      { kode: "380", nama: "Asuransi" }
+    ];
+
+    // Dipakai bila nomor surat tidak memuat kode klasifikasi.
+    // Urutan penting: yang lebih spesifik di atas.
+    const KATA_KUNCI = [
+      ["cuti sakit", "220.1"], ["cuti melahirkan", "220.2"],
+      ["cuti menikah", "220.3"], ["cuti", "220"],
+      ["permintaan penawaran", "120"], ["penawaran", "130"],
+      ["perkenalan", "110"], ["pesanan", "140"],
+      ["penghantar barang", "150.1"], ["pengantar barang", "150.1"],
+      ["faktur", "150.2"], ["rincian barang", "150.3"],
+      ["pengiriman", "150"], ["tagihan", "160"], ["invoice", "160"],
+      ["tanggapan klaim", "170.1"], ["klaim", "170"],
+      ["konfirmasi pembayaran", "180"],
+      ["penerimaan karyawan", "210"], ["keputusan", "230"],
+      ["perjanjian kerja", "240"], ["penetapan", "250"],
+      ["perintah tugas", "260"], ["undangan", "270"],
+      ["panggilan wawancara", "290"], ["penghantar", "280"],
+      ["pengantar", "280"], ["anggaran", "310"], ["gaji", "320"],
+      ["pajak", "350"], ["laporan keuangan", "360"],
+      ["pinjaman", "370"], ["kredit", "370"], ["asuransi", "380"]
+    ];
+
+    function cariKlasifikasi(kode) {
+      const cari = String(kode || "").trim();
+      if (!cari) return null;
+      return KLASIFIKASI.find(k => !k.grup && k.kode === cari) || null;
+    }
+
+    function renderKlasifikasi() {
+      const kata = kataCariKode.toLowerCase();
+      let html = "";
+      let grup = null;
+      let grupSudahTampil = false;
+
+      const barisGrup = g => `
+        <tr class="sm-group-row">
+          <td>${escapeHTML(g.kode)}</td>
+          <td>${escapeHTML(g.nama.toUpperCase())}</td>
+        </tr>`;
+
+      KLASIFIKASI.forEach(k => {
+        if (k.grup) {
+          grup = k;
+          grupSudahTampil = false;
+
+          if (!kata) {
+            html += barisGrup(k);
+            grupSudahTampil = true;
+          }
+          return;
+        }
+
+        const cocok = !kata ||
+          k.kode.toLowerCase().includes(kata) ||
+          k.nama.toLowerCase().includes(kata) ||
+          (grup && grup.nama.toLowerCase().includes(kata));
+
+        if (!cocok) return;
+
+        if (!grupSudahTampil && grup) {
+          html += barisGrup(grup);
+          grupSudahTampil = true;
+        }
+
+        html += `
+          <tr class="${k.sub ? "sm-sub" : ""}">
+            <td>${escapeHTML(k.kode)}</td>
+            <td>${escapeHTML(k.nama)}</td>
+          </tr>`;
+      });
+
+      $("klasifikasiBody").innerHTML = html ||
+        `<tr><td colspan="2" class="sm-empty">
+           Kode klasifikasi tidak ditemukan.
+         </td></tr>`;
+    }
+
+    $("cariKodeInput").addEventListener("input", event => {
+      kataCariKode = event.target.value.trim();
+      renderKlasifikasi();
+    });
+
+    function tampilkanNamaKlasifikasi() {
+      const kode = $("kodeKlasifikasi").value.trim();
+      const k = cariKlasifikasi(kode);
+
+      $("namaKlasifikasi").textContent = !kode
+        ? "Masukkan kode klasifikasi. Nama klasifikasi muncul otomatis."
+        : k
+          ? "Nama klasifikasi: " + k.nama.toUpperCase()
+          : "Kode tidak ada dalam daftar. Lihat tab Kode Klasifikasi.";
+    }
+
+    $("kodeKlasifikasi").addEventListener("input", () => {
+      nomorTetap = false;
+      tampilkanNamaKlasifikasi();
+      buatNomorOtomatis();
+    });
+
+    $("kategoriArsip").addEventListener("change", perbaruiKodeArsip);
+    $("kotaArsip").addEventListener("input", perbaruiKodeArsip);
+    $("tanggalSurat").addEventListener("change", perbaruiKodeArsip);
+    $("tujuan").addEventListener("input", perbaruiKodeArsip);
+
+    $("perihal").addEventListener("input", () => {
+      if ($("kategoriArsip").value === "perihal") {
+        perbaruiKodeArsip();
+  }
+});
+
+    /* ---------- NOMOR AGENDA DAN NOMOR SURAT OTOMATIS ---------- */
+    const KODE_UNIT = "PT-BF";
+
+    const ROMAWI = ["I", "II", "III", "IV", "V", "VI",
+      "VII", "VIII", "IX", "X", "XI", "XII"];
+
+    function tahunDari(tanggal) {
+      return String(tanggal || "").slice(0, 4);
+    }
+
+    // Nomor urut berikutnya pada tahun yang sama dengan tanggal surat
+    function nomorUrutBerikut(tanggal, kecualiId) {
+      const tahun = tahunDari(tanggal);
+
+      return surat
+        .filter(s => s.id !== kecualiId && tahunDari(s.tanggalSurat) === tahun)
+        .reduce((max, s) => Math.max(max, Number(s.nomorAgenda) || 0), 0) + 1;
+    }
+
+    function perbaruiNomor() {
+      const tanggal = $("tanggalSurat").value;
+      const id = $("suratId").value;
+      const lama = id ? cariSurat(id) : null;
+
+      if (!tanggal) {
+        $("nomorAgenda").value = "";
+      } else if (lama && tahunDari(lama.tanggalSurat) === tahunDari(tanggal)) {
+        $("nomorAgenda").value = String(lama.nomorAgenda).padStart(3, "0");
+      } else {
+        $("nomorAgenda").value =
+          String(nomorUrutBerikut(tanggal, id)).padStart(3, "0");
+      }
+
+      buatNomorOtomatis();
+    }
+
+    // Format: urut/kode klasifikasi/BF/bulan romawi/tahun
+    function buatNomorOtomatis() {
+      if (nomorTetap) return;
+
+      const kode = $("kodeKlasifikasi").value.trim();
+      const tanggal = $("tanggalSurat").value;
+
+      if (!cariKlasifikasi(kode) || !tanggal) {
+        $("nomorSurat").value = "";
+        return;
+      }
+
+      const bagian = tanggal.split("-");
+
+      $("nomorSurat").value =
+        $("nomorAgenda").value + "/" + kode + "/" + KODE_UNIT + "/" +
+        ROMAWI[Number(bagian[1]) - 1] + "/" + bagian[0];
+    }
+
+    $("tanggalSurat").addEventListener("change", () => {
+    perbaruiKodeArsip();
+    });
+
+    $("tujuan").addEventListener("input", () => {
+      perbaruiKodeArsip();
+    });
+
+    /* ---------- PENYIMPANAN BERKAS (IndexedDB, hingga 10 MB) ---------- */
+    const DB_NAMA = "dokura_berkas_keluar_v1";
+    const DB_STORE = "berkas";
+    const BATAS_BERKAS = 10 * 1024 * 1024;
+    let dbPromise = null;
+
+    function bukaDB() {
+      if (dbPromise) return dbPromise;
+
+      dbPromise = new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAMA, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore(DB_STORE);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => { dbPromise = null; reject(req.error); };
+      });
+
+      return dbPromise;
+    }
+
+    async function simpanBerkas(id, file) {
+      const db = await bukaDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(DB_STORE, "readwrite");
+        tx.objectStore(DB_STORE).put(file, id);
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function ambilBerkas(id) {
+      const db = await bukaDB();
+      return new Promise((resolve, reject) => {
+        const req = db.transaction(DB_STORE, "readonly")
+          .objectStore(DB_STORE).get(id);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    // Hapus berkas milik surat yang sudah dihapus
+    async function bersihkanBerkasYatim() {
+      try {
+        const db = await bukaDB();
+        const store = db.transaction(DB_STORE, "readwrite")
+          .objectStore(DB_STORE);
+        const req = store.getAllKeys();
+
+        req.onsuccess = () => {
+          req.result.forEach(key => {
+            if (!surat.some(s => s.id === key)) store.delete(key);
+          });
+        };
+      } catch (error) { /* abaikan */ }
+    }
+
+    // Tombol "Buka berkas" di tabel
+    $("agendaBody").addEventListener("click", async event => {
+      const tombol = event.target.closest("[data-berkas]");
+      if (!tombol) return;
+
+      const jendela = window.open("", "_blank");
+
+      try {
+        const berkas = await ambilBerkas(tombol.dataset.berkas);
+
+        if (!berkas) {
+          if (jendela) jendela.close();
+          alert("Berkas tidak ditemukan di browser ini.");
+          return;
+        }
+
+        const url = URL.createObjectURL(berkas);
+
+        if (jendela) {
+          jendela.location.href = url;
+        } else {
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = berkas.name || "berkas-surat";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+        }
+
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+      } catch (error) {
+        if (jendela) jendela.close();
+        alert("Berkas gagal dibuka.");
+      }
+    });
+
+    /* ---------- MEMBACA ISI BERKAS ---------- */
+    const LIB = {
+      pdf: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+      pdfWorker: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js",
+      ocr: "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"
+    };
+
+    const pustakaDimuat = {};
+
+    function muatScript(src) {
+      if (pustakaDimuat[src]) return pustakaDimuat[src];
+
+      pustakaDimuat[src] = new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = () => {
+          delete pustakaDimuat[src];
+          reject(new Error("pustaka pembaca berkas gagal dimuat, periksa koneksi internet"));
+        };
+        document.head.appendChild(s);
+      });
+
+      return pustakaDimuat[src];
+    }
+
+    // Susun teks PDF per baris sesuai posisi di halaman
+    function gabungBaris(items) {
+      const baris = [];
+
+      items.forEach(it => {
+        if (!it.str || !it.str.trim()) return;
+
+        const x = it.transform[4];
+        const y = it.transform[5];
+        let b = baris.find(r => Math.abs(r.y - y) < 3);
+
+        if (!b) {
+          b = { y: y, bagian: [] };
+          baris.push(b);
+        }
+
+        b.bagian.push({ x: x, w: it.width || 0, s: it.str });
+      });
+
+      baris.sort((a, b) => b.y - a.y);
+
+      return baris.map(b => {
+        b.bagian.sort((p, q) => p.x - q.x);
+
+        let teks = "";
+        let akhir = null;
+
+        b.bagian.forEach(p => {
+          if (teks && akhir !== null && p.x - akhir > 1 &&
+              !teks.endsWith(" ") && !p.s.startsWith(" ")) {
+            teks += " ";
+          }
+          teks += p.s;
+          akhir = p.x + p.w;
+        });
+
+        return teks.replace(/\s+/g, " ").trim();
+      }).join("\n");
+    }
+
+    async function ocrGambar(sumber, ubahStatus) {
+      if (!window.Tesseract) await muatScript(LIB.ocr);
+
+      const hasil = await Tesseract.recognize(sumber, "ind", {
+        logger: m => {
+          if (m.status === "recognizing text") {
+            ubahStatus("Membaca teks surat dengan OCR... " +
+              Math.round(m.progress * 100) + "%");
+          } else {
+            ubahStatus("Menyiapkan OCR (pertama kali agak lama)...");
+          }
+        }
+      });
+
+      return hasil.data.text;
+    }
+
+    async function ekstrakPDF(file, ubahStatus) {
+      if (!window.pdfjsLib) await muatScript(LIB.pdf);
+      pdfjsLib.GlobalWorkerOptions.workerSrc = LIB.pdfWorker;
+
+      const data = new Uint8Array(await file.arrayBuffer());
+      const pdf = await pdfjsLib.getDocument({ data: data }).promise;
+      const jumlah = Math.min(pdf.numPages, 2);
+
+      let teks = "";
+
+      for (let i = 1; i <= jumlah; i++) {
+        const halaman = await pdf.getPage(i);
+        const isi = await halaman.getTextContent();
+        teks += gabungBaris(isi.items) + "\n";
+      }
+
+      // Tidak ada teks = PDF hasil pindaian, gunakan OCR halaman pertama
+      if (teks.replace(/\s/g, "").length < 40) {
+        ubahStatus("Surat berupa hasil pindaian, membaca dengan OCR...");
+
+        const halaman = await pdf.getPage(1);
+        const viewport = halaman.getViewport({ scale: 2 });
+        const canvas = document.createElement("canvas");
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+
+        await halaman.render({
+          canvasContext: canvas.getContext("2d"),
+          viewport: viewport
+        }).promise;
+
+        teks = await ocrGambar(canvas, ubahStatus);
+      }
+
+      return teks;
+    }
+
+    /* ---------- MENGANALISIS ISI SURAT ---------- */
+    const BULAN = {
+      jan: 1, feb: 2, mar: 3, apr: 4, mei: 5, jun: 6, jul: 7,
+      agu: 8, agt: 8, sep: 9, okt: 10, nov: 11, nop: 11, des: 12
+    };
+
+    function buatTanggalISO(tahun, bulan, hari) {
+      const t = Number(tahun), b = Number(bulan), h = Number(hari);
+      if (!t || b < 1 || b > 12 || h < 1 || h > 31) return "";
+      return t + "-" + String(b).padStart(2, "0") + "-" +
+        String(h).padStart(2, "0");
+    }
+
+    function ambilTanggal(teks) {
+      const pola = /\b(\d{1,2})\s+([A-Za-z]{3,10})\.?\s+(\d{4})\b/g;
+      let m;
+
+      while ((m = pola.exec(teks)) !== null) {
+        const bulan = BULAN[m[2].slice(0, 3).toLowerCase()];
+        const hasil = bulan ? buatTanggalISO(m[3], bulan, m[1]) : "";
+        if (hasil) return hasil;
+      }
+
+      const n = teks.match(/\b(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})\b/);
+      return n ? buatTanggalISO(n[3], n[2], n[1]) : "";
+    }
+
+    function ambilNomor(teks) {
+      const berlabel = teks.match(
+        /\b(?:nom[oe]r|no)\b\.?\s*[:：]?\s*([A-Za-z0-9.\-]+(?:\s*\/\s*[A-Za-z0-9.\-]+)+)/i
+      );
+
+      const tanpaLabel = teks.match(
+        /\b\d{1,4}\s*\/\s*[A-Za-z0-9.\-]+(?:\s*\/\s*[A-Za-z0-9.\-]+){2,}/
+      );
+
+      const hasil = berlabel ? berlabel[1] : tanpaLabel ? tanpaLabel[0] : "";
+      return hasil.replace(/\s*\/\s*/g, "/").replace(/[.\-]+$/, "").trim();
+    }
+
+    function ambilPerihal(baris) {
+      for (let i = 0; i < Math.min(baris.length, 30); i++) {
+        const m = baris[i].match(/^(?:perihal|hal)\b\s*[:：\-–]?\s*(.*)$/i);
+        if (!m) continue;
+
+        let nilai = m[1].trim();
+        let indeks = i;
+
+        if (!nilai && baris[i + 1]) {
+          nilai = baris[i + 1].trim();
+          indeks = i + 1;
+        }
+
+        nilai = nilai.replace(/^[:：\-–\s]+/, "");
+        if (nilai) return { nilai: nilai, indeks: indeks };
+      }
+
+      return { nilai: "", indeks: -1 };
+    }
+
+    // Tujuan surat: baris setelah "Yth." / "Kepada"
+   function ambilTujuan(baris, idxYth) {
+  if (idxYth < 0) return "";
+
+  const tempat = /^(di\s+)?tempat\.?$/i;
+
+  function bersihkan(teks) {
+    return String(teks || "")
+      .replace(/^\s*kepada\s*[:：]?\s*/i, "")
+      .replace(/^\s*(?:yth\.?|yang\s+terhormat)\s*[:：,.]?\s*/i, "")
+      .trim();
+  }
+
+  let nilai = bersihkan(baris[idxYth]);
+
+  if (!nilai || tempat.test(nilai)) {
+    for (let i = idxYth + 1; i < Math.min(idxYth + 5, baris.length); i++) {
+      const calon = bersihkan(baris[i]);
+
+      if (!calon || tempat.test(calon)) continue;
+
+      if (/^(nomor|no\.?|perihal|hal)\b/i.test(calon)) break;
+
+      nilai = calon;
+      break;
+    }
+  }
+
+  if (tempat.test(nilai)) return "";
+
+  return nilai.replace(/[,.]+$/, "").trim();
+}
+    function ambilIsiRingkas(baris, idxPerihal, idxYth) {
+      let mulai = idxPerihal >= 0
+        ? idxPerihal + 1
+        : idxYth >= 0 ? idxYth + 3 : 0;
+
+      for (let i = 0; i < Math.min(baris.length, 35); i++) {
+        if (/^(di\s+)?tempat\.?$/i.test(baris[i])) {
+          mulai = Math.max(mulai, i + 1);
+        } else if (/^dengan\s+hormat/i.test(baris[i])) {
+          mulai = Math.max(mulai, i);
+        }
+      }
+
+      let akhir = baris.length;
+
+      for (let i = mulai; i < baris.length; i++) {
+        if (/^(demikian|atas\s+(perhatian|kerja\s*sama|kesediaan)|terima\s+kasih|hormat\s+(kami|saya)|salam\s+(hormat|hangat)|wassalam)/i.test(baris[i])) {
+          akhir = i;
+          break;
+        }
+      }
+
+      if (akhir - mulai > 12) akhir = mulai + 12;
+
+      let teks = baris.slice(mulai, akhir).join(" ")
+        .replace(/^dengan\s+hormat[,.\s]*/i, "")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      if (teks.length > 300) {
+        const potong = teks.slice(0, 300);
+        const titik = potong.lastIndexOf(".");
+        teks = titik > 120 ? potong.slice(0, titik + 1) : potong.trim() + "...";
+      }
+
+      return teks;
+    }
+
+    function tebakKlasifikasi(nomorSurat, perihal) {
+      const bagian = String(nomorSurat || "").split("/");
+
+      for (let i = 1; i < bagian.length; i++) {
+        const b = bagian[i].trim();
+        if (/^\d{3}(\.\d+)?$/.test(b) && cariKlasifikasi(b)) return b;
+      }
+
+      const p = String(perihal || "").toLowerCase();
+      const cocok = KATA_KUNCI.find(([kata]) => p.includes(kata));
+      return cocok ? cocok[1] : "";
+    }
+
+    function analisisSurat(teks) {
+      const baris = teks.split(/\r?\n/)
+        .map(b => b.replace(/\s+/g, " ").trim())
+        .filter(Boolean);
+
+      const idxYth = baris.findIndex(b =>
+  /^(kepada\b|yth\.?|yang\s+terhormat\b)/i.test(b)
+);
+
+      const kepala = baris.slice(0, 30).join("\n");
+      const wilayahTanggal = (idxYth > 0
+        ? baris.slice(0, idxYth)
+        : baris.slice(0, 15)).join("\n");
+
+      const nomorSurat = ambilNomor(kepala);
+      const tanggalSurat = ambilTanggal(wilayahTanggal) || ambilTanggal(kepala);
+      const perihal = ambilPerihal(baris);
+
+      return {
+        nomorSurat: nomorSurat,
+        tanggalSurat: tanggalSurat,
+        perihal: perihal.nilai,
+        tujuan: ambilTujuan(baris, idxYth),
+        isiRingkas: ambilIsiRingkas(baris, perihal.indeks, idxYth),
+        kodeKlasifikasi: tebakKlasifikasi(nomorSurat, perihal.nilai)
+      };
+    }
+
+    /* ---------- MENGISI FORM DARI HASIL BACAAN ---------- */
+    function setInfo(teks, jenis) {
+      const el = $("autofillInfo");
+      el.textContent = teks;
+      el.className = "sm-info" + (jenis ? " " + jenis : "");
+      el.classList.toggle("sm-hidden", !teks);
+    }
+
+    function terapkanHasil(hasil) {
+      const terisi = [];
+      const kosong = [];
+
+      [
+        ["tanggalSurat", "Tanggal surat"],
+        ["tujuan", "Kepada"],
+        ["perihal", "Perihal"],
+        ["isiRingkas", "Isi ringkas"]
+      ].forEach(([id, label]) => {
+        if (hasil[id]) {
+          $(id).value = hasil[id];
+          terisi.push(label);
+        } else {
+          kosong.push(label);
+        }
+      });
+
+      if (hasil.kodeKlasifikasi) {
+  $("kodeKlasifikasi").value = hasil.kodeKlasifikasi;
+  terisi.push("Kode klasifikasi");
+}
+
+perbaruiKodeArsip();
+
+      tampilkanNamaKlasifikasi();
+      nomorTetap = false;
+      perbaruiNomor();
+
+      if (!terisi.length) {
+        setInfo("Berkas terlampir, tetapi isi surat tidak dikenali. Isi kolom secara manual.", "warn");
+        return;
+      }
+
+      setInfo(
+        "Terisi otomatis dari isi surat: " + terisi.join(", ") +
+        ". Periksa kembali sebelum disimpan" +
+        (kosong.length
+          ? ", dan lengkapi kolom yang belum terisi (" + kosong.join("; ") + ")."
+          : "."),
+        kosong.length ? "warn" : "ok"
+      );
+    }
+function perbaruiKodeArsip() {
+  const inisial = buatInisialPenerima($("tujuan").value);
+  const kategori = $("kategoriArsip").value;
+  const tanggal = $("tanggalSurat").value;
+  const kota = $("kotaArsip").value.trim();
+
+  let nilai = "";
+
+  if (kategori === "inisial") {
+  nilai = inisial;
+}
+  else if (kategori === "tanggal") {
+    if (tanggal) {
+      const [tahun, bulan, hari] = tanggal.split("-");
+      nilai = hari + "/" + bulan + "/" + tahun;
+    }
+
+  } else if (kategori === "kota") {
+    nilai = kota.toUpperCase();
+
+  } else if (kategori === "bulan") {
+    if (tanggal) {
+      const [tahun, bulan, hari] = tanggal.split("-").map(Number);
+      nilai = new Date(tahun, bulan - 1, hari)
+        .toLocaleDateString("id-ID", { month: "long" })
+        .toUpperCase();
+    }
+
+  } else if (kategori === "perihal") {
+    nilai = $("perihal").value.trim().toUpperCase();
+  }
+
+  $("kodeArsip").value = nilai;
+
+  $("fieldKotaArsip").classList.toggle(
+    "sm-hidden",
+    kategori !== "kota"
+  );
+}
+    /* ---------- UPLOAD BERKAS ---------- */
+    async function prosesBerkas(file) {
+      const nama = file.name.toLowerCase();
+
+      if (!/\.(pdf|png|jpe?g)$/.test(nama)) {
+        alert("Format berkas harus PDF, JPG, atau PNG.");
+        $("fileSurat").value = "";
+        return;
+      }
+
+      if (file.size > BATAS_BERKAS) {
+        alert("Ukuran berkas maksimal 10 MB.");
+        $("fileSurat").value = "";
+        return;
+      }
+
+      berkasTerpilih = file;
+      $("namaBerkasDipilih").textContent = file.name;
+
+      const ke = ++nomorProses;
+      const ubah = teks => { if (ke === nomorProses) setInfo(teks, "loading"); };
+
+      setInfo("Membaca isi surat...", "loading");
+
+      try {
+        const teks = /\.pdf$/.test(nama)
+          ? await ekstrakPDF(file, ubah)
+          : await ocrGambar(file, ubah);
+
+        if (ke !== nomorProses) return;
+
+        if (!teks || teks.replace(/\s/g, "").length < 10) {
+          setInfo("Berkas terlampir, tetapi isi surat tidak dapat dibaca. Isi kolom secara manual.", "warn");
+          return;
+        }
+
+        terapkanHasil(analisisSurat(teks));
+      } catch (error) {
+        if (ke !== nomorProses) return;
+        console.error(error);
+        setInfo("Berkas terlampir, tetapi isi surat tidak dapat dibaca otomatis (" +
+          error.message + "). Isi kolom secara manual.", "warn");
+      }
+    }
+
+    $("fileSurat").addEventListener("change", event => {
+      const file = event.target.files[0];
+      if (file) prosesBerkas(file);
+    });
+
+    const zonaUnggah = $("dropzone");
+
+    ["dragenter", "dragover"].forEach(nama => {
+      zonaUnggah.addEventListener(nama, event => {
+        event.preventDefault();
+        zonaUnggah.classList.add("drag");
+      });
+    });
+
+    ["dragleave", "drop"].forEach(nama => {
+      zonaUnggah.addEventListener(nama, event => {
+        event.preventDefault();
+        zonaUnggah.classList.remove("drag");
+      });
+    });
+
+    zonaUnggah.addEventListener("drop", event => {
+      const file = event.dataTransfer.files[0];
+      if (!file) return;
+
+      try {
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        $("fileSurat").files = dt.files;
+      } catch (error) { /* tidak masalah */ }
+
+      prosesBerkas(file);
+    });
+
+    /* ---------- BAHASA (sementara, dibahas nanti) ---------- */
+    function changeLanguage(language) {
+      const aktif = language === "en" ? "en" : "id";
+      document.documentElement.lang = aktif;
+      $("btnID").classList.toggle("active", aktif === "id");
+      $("btnEN").classList.toggle("active", aktif === "en");
+    }
+
+    /* ---------- RENDER SELURUH HALAMAN ---------- */
+    function renderSemua() {
+      renderAgenda();
+      renderKlasifikasi();
+      bersihkanBerkasYatim();
+      $("tahun").textContent = new Date().getFullYear();
+    }
+    resetForm();
+    renderSemua();
+  </script>
+
+<script src="js/menu.js"></script>
+
+</body>
+</html>

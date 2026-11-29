@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surat Masuk | DOKURA - PT. Build Fam</title>
+
+  <!-- CSS utama DOKURA -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <link rel="stylesheet" href="css/surat-masuk.css">
+</head>
+
+<body>
+
+  <!-- HEADER DOKURA -->
+<header class="site-header">
+    <div class="container header-inner">
+
+        <a href="beranda.html" class="brand" aria-label="DOKURA Beranda">
+            <span>DOKURA</span>
+            <small>PT. BUILD FAM</small>
+        </a>
+
+        <div class="header-right" id="menuUtama">   <!-- 1. tambah id -->
+
+            <!-- MENU UTAMA -->
+            <nav class="nav-links" aria-label="Navigasi utama">
+                <a href="beranda.html"
+                    data-menu="beranda"
+                    data-i18n="menuBeranda">
+                    Beranda
+                </a>
+
+                <a href="surat-masuk.html"
+                    data-menu="surat-masuk"
+                    data-i18n="menuMasuk"
+                    class="active">
+                    Surat Masuk
+                </a>
+
+                <a href="surat-keluar.html"
+                    data-menu="surat-keluar"
+                    data-i18n="menuKeluar">
+                    Surat Keluar
+                </a>
+
+                <a href="pengguna.html"
+                    data-menu="pengguna"
+                    data-i18n="menuPengguna">
+                    Pengguna
+                </a>
+
+                <a href="javascript:void(0)"
+                    onclick="logout()"
+                    class="nav-logout"
+                    data-menu="logout"
+                    data-i18n="menuLogout"
+                    title="Keluar dari akun">
+                    Keluar
+                </a>
+            </nav>
+
+        </div>
+
+        <!-- 2. TOMBOL HAMBURGER: di luar .header-right -->
+        <button type="button" class="nav-toggle" id="navToggle"
+            aria-label="Buka menu" aria-expanded="false" aria-controls="menuUtama">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </div>
+</header>
+
+  <!-- KONTEN SURAT MASUK -->
+    <main class="sm-page">
+    <div class="sm-container">
+
+      <div>
+        <span class="sm-eyebrow">Administrasi Perusahaan</span>
+        <h1>Pengelolaan Surat Masuk</h1>
+        <p class="sm-description">
+          Kelola pencatatan, arsip, disposisi, dan rekap surat masuk
+          PT. Build Fam.
+        </p>
+      </div>
+
+      <!-- PENCARIAN -->
+      <div class="sm-search" id="searchArea">
+        <span aria-hidden="true">⌕</span>
+        <input type="search" id="searchInput"
+          placeholder="Cari nomor surat, pengirim, perihal, atau isi ringkas..."
+          aria-label="Cari surat masuk">
+      </div>
+
+      <!-- NOTIFIKASI UNTUK PIMPINAN -->
+      <div class="sm-notif sm-hidden" id="notifPimpinan" role="status"></div>
+
+      <!-- MENU FITUR -->
+      <nav class="sm-tabs" aria-label="Menu surat masuk">
+        <button type="button" class="sm-tab active" data-tab="agenda">
+          Buku Agenda 
+        </button>
+
+        <button type="button" class="sm-tab" data-tab="input">
+          Input Surat Masuk
+        </button>
+
+        <button type="button" class="sm-tab" data-tab="klasifikasi">
+          Kode Klasifikasi
+        </button>
+      </nav>
+
+      <!-- PANEL BUKU AGENDA -->
+      <section class="sm-panel" id="panel-agenda">
+        <div class="sm-panel-heading">
+          <div>
+            <h2>Buku Agenda Surat Masuk</h2>
+            <p>
+              Catatan semua surat yang diterima. Gunakan tombol aksi
+              untuk melihat detail, mengedit, atau menghapus data.
+            </p>
+          </div>
+        </div>
+
+        <div class="sm-table-wrap">
+          <table class="sm-table sm-table-agenda">
+            <colgroup>
+              <col style="width:60px">    <!-- No. Urut -->
+              <col style="width:125px">   <!-- Tgl Terima -->
+              <col style="width:125px">   <!-- Tgl Surat -->
+              <col style="width:150px">   <!-- Nomor Surat -->
+              <col style="width:140px">   <!-- Dari -->
+              <col style="width:120px">   <!-- Perihal -->
+              <col>                       <!-- Isi Ringkas: ambil sisa ruang -->
+              <col style="width:140px">   <!-- Kode Arsip -->
+              <col style="width:100px">   <!-- Berkas -->
+              <col style="width:200px">   <!-- Disposisi & Aksi -->
+            </colgroup>
+            <thead>
+              <tr>
+                <th>NO. URUT</th>
+                <th>TANGGAL TERIMA</th>
+                <th>TANGGAL SURAT</th>
+                <th>NOMOR SURAT</th>
+                <th>DARI / PENGIRIM</th>
+                <th>PERIHAL</th>
+                <th>ISI RINGKAS</th>
+                <th>KODE ARSIP</th>
+                <th>BERKAS</th>
+                <th>DISPOSISI & AKSI</th>
+              </tr>
+            </thead>
+            <tbody id="agendaBody"></tbody>
+          </table>
+        </div>
+
+        <p class="sm-note">Data disimpan pada browser yang sedang digunakan.</p>
+      </section>
+
+      <!-- PANEL INPUT DAN EDIT SURAT -->
+      <section class="sm-panel sm-hidden" id="panel-input">
+        <form class="sm-form-card" id="suratForm">
+          <h2 id="formTitle">Input Surat Masuk</h2>
+          <p class="sm-description">
+            Unggah berkas surat di bagian bawah agar kolom terisi otomatis.
+            Kolom bertanda * wajib diisi.
+          </p>
+
+          <input type="hidden" id="suratId">
+
+          <div class="sm-form-grid">
+            <div class="sm-field">
+              <label for="nomorAgenda">Nomor agenda (otomatis)</label>
+              <input type="text" id="nomorAgenda" readonly>
+            </div>
+
+            <div class="sm-field">
+              <label for="tanggalTerima">Tanggal diterima</label>
+              <input type="date" id="tanggalTerima">
+            </div>
+
+            <div class="sm-field">
+              <label for="tanggalSurat">Tanggal surat *</label>
+              <input type="date" id="tanggalSurat" required>
+            </div>
+
+            <div class="sm-field">
+              <label for="nomorSurat">Nomor surat</label>
+              <input type="text" id="nomorSurat"
+                placeholder="Contoh: 002/110/NG/IX/2026">
+            </div>
+
+            <div class="sm-field">
+              <label for="kodeKlasifikasi">Kode klasifikasi</label>
+              <input type="text" id="kodeKlasifikasi"
+                placeholder="Contoh: 110" autocomplete="off">
+              <small id="namaKlasifikasi"></small>
+            </div>
+
+            <div class="sm-field">
+              <label for="kodeArsip">Kode arsip</label>
+              <select id="kodeArsip"></select>
+            </div>
+
+            <div class="sm-field">
+              <label for="prioritas">Prioritas disposisi</label>
+              <select id="prioritas">
+                <option value="B" selected>B - Biasa</option>
+                <option value="P">P - Penting</option>
+                <option value="R">R - Rahasia</option>
+              </select>
+              <small>Menentukan kotak yang dicentang di lembar disposisi.</small>
+            </div>
+
+            <div class="sm-field">
+              <label for="tanggalPenyelesaian">Tanggal penyelesaian</label>
+              <input type="date" id="tanggalPenyelesaian">
+              <small>Boleh dikosongkan bila belum ada batas waktu.</small>
+            </div>
+
+            <div class="sm-field full">
+              <label for="pengirim">Dari *</label>
+              <input type="text" id="pengirim"
+                placeholder="Nama instansi atau pengirim" required>
+            </div>
+
+            <div class="sm-field full">
+              <label for="perihal">Perihal *</label>
+              <input type="text" id="perihal"
+                placeholder="Perihal surat" required>
+            </div>
+
+            <div class="sm-field full">
+              <label for="isiRingkas">Keterangan surat (isi ringkas)</label>
+              <textarea id="isiRingkas"
+                placeholder="Tuliskan ringkasan isi surat..."></textarea>
+            </div>
+
+            <div class="sm-field full">
+              <label class="sm-check" for="tanpaDisposisi">
+                <input type="checkbox" id="tanpaDisposisi">
+                <span>Surat ini tidak perlu didisposisi (hanya dicatat di buku agenda)</span>
+              </label>
+              <small>Biarkan kosong bila surat perlu diperiksa pimpinan.</small>
+            </div>
+
+            <div class="sm-field full">
+              <label>Berkas surat</label>
+
+              <label for="fileSurat" class="sm-dropzone" id="dropzone">
+                <span class="sm-dropzone-icon" aria-hidden="true">⬆</span>
+                <strong id="namaBerkasDipilih">
+                  Klik atau seret berkas surat ke sini
+                </strong>
+                <span>
+                  PDF, JPG, atau PNG, maksimal 10 MB.
+                  Isi form akan terisi otomatis dari isi surat.
+                </span>
+              </label>
+
+              <input type="file" id="fileSurat"
+                accept=".pdf,.png,.jpg,.jpeg" hidden>
+
+              <small id="fileSaatIni"></small>
+              <div class="sm-info sm-hidden" id="autofillInfo"
+                role="status"></div>
+            </div>
+          </div>
+
+          <div class="sm-form-actions">
+            <button type="button" class="sm-btn sm-btn-outline"
+              id="btnKosongkan">Kosongkan form</button>
+            <button type="button" class="sm-btn sm-btn-outline"
+              id="btnBatal">Batal</button>
+            <button type="submit" class="sm-btn sm-btn-primary">
+              Simpan surat masuk
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- PANEL KODE KLASIFIKASI -->
+      <section class="sm-panel sm-hidden" id="panel-klasifikasi">
+        <div class="sm-panel-heading">
+          <div>
+            <h2>Kode Klasifikasi Surat</h2>
+            <p>Daftar kode untuk mengarsipkan surat.</p>
+          </div>
+        </div>
+
+        <div class="sm-search">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" id="cariKodeInput"
+            placeholder="Cari kode atau nama klasifikasi, contoh: 110 atau cuti..."
+            aria-label="Cari kode klasifikasi">
+        </div>
+
+        <div class="sm-table-wrap">
+          <table class="sm-table" style="min-width:420px">
+            <thead>
+              <tr>
+                <th>KODE</th>
+                <th>NAMA KLASIFIKASI</th>
+              </tr>
+            </thead>
+            <tbody id="klasifikasiBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+   <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+
+            <div class="footer-content">
+                <div>
+                    <div class="footer-brand">DOKURA</div>
+                    <p>Profil Perusahaan PT. Build Fam</p>
+                    <p>Makassar, Sulawesi Selatan</p>
+                </div>
+
+                <div class="footer-contact">
+                    <h3 data-i18n="footerContact">Kontak Perusahaan</h3>
+
+                    <p>
+                        <span data-i18n="phoneLabel">Nomor HP Perusahaan</span>:
+                        <a href="tel:+6281958375343">
+                            +62 819-5837-5343
+                        </a>
+                    </p>
+
+                    <p>
+                        Email:
+                        <a href="mailto:ptbuildfam@gmail.com">
+                            ptbuildfam@gmail.com
+                        </a>
+                    </p>
+
+                    <p>
+                        Instagram:
+                        <a
+                            href="https://www.instagram.com/ptbuildfammakassar/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            @ptbuildfammakassar
+                        </a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer-copy">
+                &copy; <span id="tahun"></span> PT. Build Fam.
+                <span data-i18n="copyright">
+                    Seluruh hak cipta dilindungi.
+                </span>
+            </div>
+
+        </div>
+    </footer>
+  
+  <!-- MODAL DETAIL SURAT -->
+  <div class="sm-modal sm-hidden" id="detailModal"
+    role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="sm-modal-card">
+      <div class="sm-modal-top">
+        <h2 id="detailTitle">Detail Surat Masuk</h2>
+        <button type="button" class="sm-modal-close"
+          id="tutupDetail" aria-label="Tutup">&times;</button>
+      </div>
+
+            <div id="detailContent"></div>
+
+      <!-- PANEL TANDA TANGAN: hanya muncul untuk pimpinan saat ACC -->
+      <div class="dp-signpanel sm-hidden" id="signPanel">
+        <h3>Tanda tangan pimpinan</h3>
+        <p>Periksa lembar di atas, lalu pilih cara menandatangani.</p>
+
+        <div class="dp-choice" role="radiogroup"
+          aria-label="Cara tanda tangan">
+          <label class="dp-choice-item">
+            <input type="radio" name="jenisTtd" value="barcode" checked>
+            <span>Pakai barcode pimpinan</span>
+          </label>
+          <label class="dp-choice-item">
+            <input type="radio" name="jenisTtd" value="gambar">
+            <span>Lukis tanda tangan sendiri</span>
+          </label>
+        </div>
+
+        <div class="dp-barcode-preview" id="barcodePreview">
+          <img src="images/barcodepimpinan.png"
+            alt="Barcode tanda tangan pimpinan"
+            onerror="this.style.display='none'">
+        </div>
+
+        <div class="dp-canvas-wrap sm-hidden" id="canvasWrap">
+          <canvas id="ttdCanvas" width="480" height="180"
+            aria-label="Area untuk melukis tanda tangan"></canvas>
+          <div class="dp-canvas-actions">
+            <small>Lukis dengan mouse atau jari.</small>
+            <button type="button" class="sm-btn sm-btn-outline sm-btn-small"
+              id="btnHapusTtd">Hapus coretan</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sm-form-actions">
+        <button type="button" class="sm-btn sm-btn-outline"
+          id="btnCetakDisposisi">Cetak</button>
+        <button type="button" class="sm-btn sm-btn-outline"
+          id="btnTutupDetail">Tutup</button>
+        <button type="button" class="sm-btn sm-btn-primary sm-hidden"
+          id="btnAccDisposisi">ACC &amp; Simpan</button>
+      </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="js/akses.js"></script>
+  <script src="js/suratmasuk.js"></script>
+  <script src="js/menu.js"></script>
+
+</body>
+</html>
